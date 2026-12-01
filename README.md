@@ -1,16 +1,10 @@
-**Idiomas:** [Português](README.pt.md) · [English](README.en.md) · [Español](README.es.md)
+[![arckhe-stickshift — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-stickshift/)
 
-ï»¿# StickShift
+# StickShift
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
-
-**Model & Effort Panel** for Claude Code and Codex êÂ· *Painel de Modelo e EsforêÂ§o* êÂ· *Panel de Modelo y Esfuerzo*
+**Model & Effort Panel** for Claude Code and Codex · *Painel de Modelo e Esforço* · *Panel de Modelo y Esfuerzo*
 
 A macOS menu-bar gearbox that shifts the AI model and reasoning effort of whichever
 agent, Claude Code or Codex CLI, is running in the terminal pane you're looking at.
@@ -35,7 +29,7 @@ git clone https://github.com/earlyaidopters/stickshift && cd stickshift
 
 Grant Accessibility when the app asks, quit and reopen it once, focus a terminal pane
 running Claude Code or Codex, pull a gear. Or skip the reading entirely: point your
-coding agent at this repo and say **"set up StickShift on this Mac"** ê¢â¬â `AGENTS.md`
+coding agent at this repo and say **"set up StickShift on this Mac"** — `AGENTS.md`
 tells it everything, including how to adapt to your terminal and debug refusals.
 
 macOS only (see `docs/WINDOWS.md` for the port assessment). Warp is verified end to
@@ -185,7 +179,7 @@ What happens between pulling the stick and the CHANGED toast:
    to show the target state, bottom-anchored. Claude's confirm dialogs are handled per
    the configured policy, and only if the dialog is provably ours.
 9. **Report.** The outcome (with reason code, stage, and detail) is toasted in the
-   panel and appended to `~/.arckhe-stickshift/log`.
+   panel and appended to `~/.stickshift/log`.
 
 ## Install
 
@@ -289,7 +283,7 @@ as a login item via `SMAppService`).
   (gear button) picks the policy: **Auto-confirm** (the gear pull was your
   confirmation; app default), **Ask me** (dialog is left open in the terminal), or
   **Auto-cancel** (never switch mid-conversation). Persisted to
-  `~/.arckhe-stickshift/config.toml`.
+  `~/.stickshift/config.toml`.
 - **Reset.** The reset button (or double-clicking empty panel space) snaps the stick
   and throttle back to the pane's actual state. The panel also re-syncs to reality on
   its own whenever you are not mid-drag; after any error it snaps back automatically.
@@ -306,7 +300,7 @@ which proof failed; the log keeps the trail.
 diagnosis). Run it from a different pane than the one you are shifting; it refuses its
 own pane as `SELF_TARGET`.
 
-To put it on PATH: `make install-cli` links it as **`stickshift`** (not `shift` ê¢â¬â that
+To put it on PATH: `make install-cli` links it as **`stickshift`** (not `shift` — that
 name loses to the shell builtin in every POSIX shell). Prefers the Homebrew bin
 directory, falls back to `/usr/local/bin`; override with `CLIDIR=~/bin make
 install-cli`.
@@ -323,17 +317,17 @@ validated, which makes it the fastest way to answer "why won't it shift?"
 
 ## Gears and configuration
 
-Default gear map (remap in `~/.arckhe-stickshift/config.toml`; see `docs/config.md`):
+Default gear map (remap in `~/.stickshift/config.toml`; see `docs/config.md`):
 
 | Gear  | Claude Code            | Codex                  |
 |-------|------------------------|------------------------|
 | 1     | Haiku 4.5              | gpt-5.4-mini           |
 | 2     | Sonnet 5               | gpt-5.6-luna           |
 | 3     | Opus 4.8 (default)     | gpt-5.6-terra          |
-| 4     | Fable 5 êÂ· high         | gpt-5.6-sol êÂ· high     |
-| 5     | Fable 5 êÂ· max          | gpt-5.6-sol êÂ· max      |
-| R     | default êÂ· auto         | gpt-5.6-sol êÂ· low      |
-| ULTRA | Fable 5 êÂ· ultracode    | gpt-5.6-sol êÂ· ultra    |
+| 4     | Fable 5 · high         | gpt-5.6-sol · high     |
+| 5     | Fable 5 · max          | gpt-5.6-sol · max      |
+| R     | default · auto         | gpt-5.6-sol · low      |
+| ULTRA | Fable 5 · ultracode    | gpt-5.6-sol · ultra    |
 
 The UI's stick + throttle can also fire any explicit (model, effort) combination
 directly, independent of the gear map.
@@ -371,7 +365,7 @@ allowlist is config.
 
 ![qualifying a new terminal](docs/diagram-qualify-terminal.svg)
 
-Add the terminal's bundle id to `~/.arckhe-stickshift/config.toml`:
+Add the terminal's bundle id to `~/.stickshift/config.toml`:
 
 ```toml
 enabled_terminals = ["dev.warp.Warp-Stable", "com.googlecode.iterm2"]
@@ -385,7 +379,7 @@ Then qualify it before trusting it. The two machine-verifiable gates are automat
 
 It walks you through rendering a fake agent pane in the target terminal, then proves
 gate 1 (the classifier can read the pane via Accessibility) and gate 2 (synthetic
-keystrokes deliver, using the engine's own occurrence-count proof) ê¢â¬â read-only plus
+keystrokes deliver, using the engine's own occurrence-count proof) — read-only plus
 one harmless probe string, so a failed qualification cannot damage anything. Gates 3
 and 4 (dry-run and a `--commit` against a throwaway live agent session) are described
 in `AGENTS.md`. Terminals that fail gate 1 do not expose text via Accessibility and
@@ -400,7 +394,7 @@ attribution), and the spike order that de-risks a port fastest.
 
 ## Logging and forensics
 
-- `~/.arckhe-stickshift/log` records every shift attempt from both the CLI and the app: state
+- `~/.stickshift/log` records every shift attempt from both the CLI and the app: state
   transitions and reason codes only, never pane content (privacy rule). Rotates at
   1MB.
 - Attribution failures log which ttys were considered and why each was rejected, plus
@@ -462,9 +456,9 @@ binary (claude keeps it one level above `bin/`; codex nests the real binary at
 | Resolved version | Treatment |
 |---|---|
 | In the qualified set (`qualifiedVersions()`) | known-good |
-| Same major.minor series as a qualified version | accepted ê¢â¬â patch releases have never changed the TUI vocabulary |
-| Out-of-series on an authentic binary | accepted, with a warning line in `~/.arckhe-stickshift/log` |
-| Unresolvable | refused (`UNSUPPORTED_AGENT_VERSION`) ê¢â¬â we cannot even say what we are driving |
+| Same major.minor series as a qualified version | accepted — patch releases have never changed the TUI vocabulary |
+| Out-of-series on an authentic binary | accepted, with a warning line in `~/.stickshift/log` |
+| Unresolvable | refused (`UNSUPPORTED_AGENT_VERSION`) — we cannot even say what we are driving |
 
 Tolerating drift does not weaken the keystroke-level safety: every UI interaction is
 independently re-proven at runtime. If a new version changed the footer, the
@@ -480,7 +474,7 @@ When a new series ships (e.g. codex 0.145.x), promote it to known-good:
    see `codexPlaceholders()` in `AXState.m` for the current verbatim list) so ghost
    suggestions read as an empty composer and real drafts still refuse.
 3. Re-check the footer/status-line formats against the classifier fixtures. Codex has
-   already shipped three: `model effort êÂ· /path`, `model effort   ~/path`, and a
+   already shipped three: `model effort · /path`, `model effort   ~/path`, and a
    hint-bar mode where the path is replaced by command help.
 4. Run `make test` and `make matrix` before trusting it live.
 
@@ -566,10 +560,3 @@ formats (04), version identity via code signatures (05), non-activating panel be
   distribution needs notarization.
 - Codex `ultra` effort is gated per-model by the live picker; new models appear in the
   UI only via the profile lists in `AppDelegate.m`.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
