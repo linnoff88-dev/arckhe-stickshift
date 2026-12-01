@@ -1,4 +1,4 @@
-"""Append-only JSON-lines log at ~/.stickshift/v2.log, created 0600 (chat prompts are sensitive)."""
+"""Append-only JSON-lines log at ~/.arckhe-stickshift/v2.log, created 0600 (chat prompts are sensitive)."""
 import json
 import os
 import threading
@@ -7,7 +7,7 @@ import time
 
 class Log:
     def __init__(self, path=None):
-        self.path = path or os.path.expanduser("~/.stickshift/v2.log")
+        self.path = path or os.path.expanduser("~/.arckhe-stickshift/v2.log")
         self._lock = threading.Lock()
 
     def write(self, event, **fields):

@@ -1,8 +1,8 @@
 ï»¿# StickShift
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -183,7 +183,7 @@ What happens between pulling the stick and the CHANGED toast:
    to show the target state, bottom-anchored. Claude's confirm dialogs are handled per
    the configured policy, and only if the dialog is provably ours.
 9. **Report.** The outcome (with reason code, stage, and detail) is toasted in the
-   panel and appended to `~/.stickshift/log`.
+   panel and appended to `~/.arckhe-stickshift/log`.
 
 ## Install
 
@@ -287,7 +287,7 @@ as a login item via `SMAppService`).
   (gear button) picks the policy: **Auto-confirm** (the gear pull was your
   confirmation; app default), **Ask me** (dialog is left open in the terminal), or
   **Auto-cancel** (never switch mid-conversation). Persisted to
-  `~/.stickshift/config.toml`.
+  `~/.arckhe-stickshift/config.toml`.
 - **Reset.** The reset button (or double-clicking empty panel space) snaps the stick
   and throttle back to the pane's actual state. The panel also re-syncs to reality on
   its own whenever you are not mid-drag; after any error it snaps back automatically.
@@ -321,7 +321,7 @@ validated, which makes it the fastest way to answer "why won't it shift?"
 
 ## Gears and configuration
 
-Default gear map (remap in `~/.stickshift/config.toml`; see `docs/config.md`):
+Default gear map (remap in `~/.arckhe-stickshift/config.toml`; see `docs/config.md`):
 
 | Gear  | Claude Code            | Codex                  |
 |-------|------------------------|------------------------|
@@ -369,7 +369,7 @@ allowlist is config.
 
 ![qualifying a new terminal](docs/diagram-qualify-terminal.svg)
 
-Add the terminal's bundle id to `~/.stickshift/config.toml`:
+Add the terminal's bundle id to `~/.arckhe-stickshift/config.toml`:
 
 ```toml
 enabled_terminals = ["dev.warp.Warp-Stable", "com.googlecode.iterm2"]
@@ -398,7 +398,7 @@ attribution), and the spike order that de-risks a port fastest.
 
 ## Logging and forensics
 
-- `~/.stickshift/log` records every shift attempt from both the CLI and the app: state
+- `~/.arckhe-stickshift/log` records every shift attempt from both the CLI and the app: state
   transitions and reason codes only, never pane content (privacy rule). Rotates at
   1MB.
 - Attribution failures log which ttys were considered and why each was rejected, plus
@@ -461,7 +461,7 @@ binary (claude keeps it one level above `bin/`; codex nests the real binary at
 |---|---|
 | In the qualified set (`qualifiedVersions()`) | known-good |
 | Same major.minor series as a qualified version | accepted ê¢â¬â patch releases have never changed the TUI vocabulary |
-| Out-of-series on an authentic binary | accepted, with a warning line in `~/.stickshift/log` |
+| Out-of-series on an authentic binary | accepted, with a warning line in `~/.arckhe-stickshift/log` |
 | Unresolvable | refused (`UNSUPPORTED_AGENT_VERSION`) ê¢â¬â we cannot even say what we are driving |
 
 Tolerating drift does not weaken the keystroke-level safety: every UI interaction is
@@ -568,6 +568,6 @@ formats (04), version identity via code signatures (05), non-activating panel be
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

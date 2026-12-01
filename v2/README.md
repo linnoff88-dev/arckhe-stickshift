@@ -42,7 +42,7 @@ A escada segue a referência de esforço em [linnoff88-dev/modelos](https://linn
 
 **`opus` e `opus[1m]` sêo modelos diferentes.** `/model opus` define "Opus 5.5" com 200K de contexto; `/model opus[1m]` define "Opus 5.5 (1M context)". As marchas usam `opus[1m]`.
 
-Tudo se configura em `~/.stickshift/config.toml`, o mesmo arquivo do app de macOS:
+Tudo se configura em `~/.arckhe-stickshift/config.toml`, o mesmo arquivo do app de macOS:
 
 ```toml
 gear.3.claude = "sonnet high"
@@ -65,7 +65,7 @@ auto_answer = true
 - Só em `127.0.0.1` por padrêo. `--remote` escuta em todas as interfaces (use com Tailscale).
 - **Token obrigatório em toda chamada**, inclusive leituras. O endereço com o token é impresso ao iniciar.
 - Checagem de `Host` (contra DNS rebinding) e de `Origin`; nenhum cabeçalho CORS.
-- Tudo o que é enviado vai para `~/.stickshift/v2.log` (permissêo 0600).
+- Tudo o que é enviado vai para `~/.arckhe-stickshift/v2.log` (permissêo 0600).
 
 ### Chat nível 1
 

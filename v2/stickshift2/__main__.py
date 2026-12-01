@@ -130,7 +130,7 @@ def main(argv=None):
 
     cfg = Config.load()
     if cfg.error and args.cmd in ("shift", "chat", "web"):
-        print("BAD_CONFIG — ~/.stickshift/config.toml refused: %s" % cfg.error)
+        print("BAD_CONFIG — ~/.arckhe-stickshift/config.toml refused: %s" % cfg.error)
         return 2
     log = Log()
     eng = Engine(Tmux(args.socket), cfg, log.write)

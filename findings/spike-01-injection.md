@@ -66,7 +66,7 @@ ax_readback_value="abcdefghijklmnopqrstuvwxyz0123456789" len=36
 ## LIVE AMENDMENT (2026-07-13): Warp drops the unicode-string transport
 
 The deferred Warp confirmation above bit in production. Live runs (see
-`~/.stickshift/log`, every commit through 2026-07-13 08:44) show ZERO successful
+`~/.arckhe-stickshift/log`, every commit through 2026-07-13 08:44) show ZERO successful
 commits: text typed via keyCode-0 + `CGEventKeyboardSetUnicodeString` NEVER appears in
 a Warp pane (composer provably stayed empty; `~/.claude/settings.json` untouched),
 while real-keycode events (Return, digits, the Cmd+Shift hotkeys) deliver fine. Warp

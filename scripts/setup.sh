@@ -102,5 +102,5 @@ cat <<'EOT'
 
     Verify:  focus a terminal pane running Claude Code or Codex, then run
              ./bin/shift status   from another pane, or just pull a gear.
-    Logs:    ~/.stickshift/log  (every attempt, with a reason code)
+    Logs:    ~/.arckhe-stickshift/log  (every attempt, with a reason code)
 EOT

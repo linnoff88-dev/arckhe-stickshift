@@ -29,7 +29,7 @@ Then walk the user through the single manual step, exactly this sequence:
    user enable StickShift in System Settings, Privacy & Security, Accessibility.
 2. **Quit and relaunch the app once** (right-click the menu-bar gear, Quit, reopen).
    Grants attach at process launch; skipping the relaunch is the #1 support issue.
-3. Verify: `tail -5 ~/.stickshift/log` after the user pulls a gear on a pane running
+3. Verify: `tail -5 ~/.arckhe-stickshift/log` after the user pulls a gear on a pane running
    Claude Code or Codex. `CHANGED` means done.
 
 Do NOT "help" by manually adding TCC entries with the + button, editing the TCC
@@ -56,7 +56,7 @@ version failure, follow "Agent qualification" in `README.md` before going live.
 
 The CLI refuses its own pane (`SELF_TARGET`), so commit-tests need two panes: the
 agent pane (focused) and a shell pane you run `shift` from. Every attempt lands in
-`~/.stickshift/log` with a reason code; `README.md` has the full code table.
+`~/.arckhe-stickshift/log` with a reason code; `README.md` has the full code table.
 
 ## Adapting to this user's environment
 
@@ -73,7 +73,7 @@ its prompts (it renders a fake agent pane, proves the AX read path, then proves
 keystroke delivery with a harmless probe string). If both pass, do steps 3-4 below
 against a live agent session. The full manual procedure:
 
-1. Add its bundle id to `~/.stickshift/config.toml`:
+1. Add its bundle id to `~/.arckhe-stickshift/config.toml`:
    `enabled_terminals = ["dev.warp.Warp-Stable", "com.googlecode.iterm2"]`
    (get the id with `osascript -e 'id of app "iTerm"'`).
 2. Focus an agent pane in that terminal and run `./bin/shift status` from elsewhere.
@@ -121,7 +121,7 @@ diagnoses itself here), whether the app is running, the last 4 logged outcomes, 
 read-only attribution of the focused pane. Most refusals are explained by its output
 alone.
 
-Then: read the toast or `tail ~/.stickshift/log`, look the code up in `README.md`,
+Then: read the toast or `tail ~/.arckhe-stickshift/log`, look the code up in `README.md`,
 act. The ones with non-obvious fixes:
 
 | Code | What to actually do |

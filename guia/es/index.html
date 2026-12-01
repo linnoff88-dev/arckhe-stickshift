@@ -102,7 +102,8 @@
   .mtab td code{font-size:.85em}
   .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:14px}
 </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/" hreflang="es" rel="alternate"/></head>
+<link href="https://linnoff88-dev.github.io/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
 <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">⚙️</span> StickShift</a>
@@ -232,7 +233,7 @@ xcode-select --install</pre></div>
 <h3>Revisa el registro</h3>
 <p><code>CHANGED</code> significa que funcionó; cualquier otro código es un rechazo explicado — cada
     intento queda registrado con el motivo, nunca con el contenido del panel.</p>
-<pre><span class="k">tail -5 ~/.stickshift/log</span></pre>
+<pre><span class="k">tail -5 ~/.arckhe-stickshift/log</span></pre>
 </div></div>
 <div class="step"><div class="b">5</div><div>
 <h3>O sáltate la lectura: deja que el propio agente lo instale</h3>
@@ -245,7 +246,7 @@ xcode-select --install</pre></div>
 <span class="chip">🧩 Cualquier modelo</span>
 <h2>Modelo nuevo sin recompilar</h2>
 <p class="sub">La versión publicada solo conocía Opus 4.8, Fable 5 y la familia gpt-5.x. En la rama
-  <a href="https://github.com/linnoff88-dev/stickshift/tree/catalogo-modelos" rel="noopener" target="_blank"><code>catalogo-modelos</code></a>, los modelos se convierten en <strong>datos</strong>:
+  <a href="https://github.com/linnoff88-dev/arckhe-stickshift/tree/catalogo-modelos" rel="noopener" target="_blank"><code>catalogo-modelos</code></a>, los modelos se convierten en <strong>datos</strong>:
   un catálogo único indica qué modelos existen, cómo aparece cada uno en pantalla y qué niveles de esfuerzo acepta. Los niveles
   estándar ya incluyen Opus 5.5 y la familia GPT-6.</p>
 <div class="card warn">
@@ -278,7 +279,7 @@ xcode-select --install</pre></div>
 <div class="grid g2" style="margin-top:8px">
 <div class="card">
 <h3>1 · Enseña el modelo nuevo</h3>
-<p>No <code>~/.stickshift/config.toml</code>, una línea por modelo:</p>
+<p>No <code>~/.arckhe-stickshift/config.toml</code>, una línea por modelo:</p>
 <pre><span class="k">claude_model.opus</span> = <span class="s">"Opus 5.6"</span>
 <span class="k">codex_model.gpt-7-nova</span> = <span class="s">"low medium high xhigh max"</span>
 <span class="k">gear.3.claude</span> = <span class="s">"opus medium"</span></pre>
@@ -322,7 +323,7 @@ stickshift2 keys   <span class="c"># atajos de tmux</span></pre></div>
 <div class="card"><h3>🔒 Garantías</h3><p>El agente se identifica mediante <strong>proceso</strong> que se ejecuta en el panel, no por el texto. Solo escribe cuando el agente
       está inactivo y el campo está vacío; la sugerencia gris de Claude no cuenta como borrador. El cambio se confirma con el mensaje del agente
       ("Set model to …", "Model changed to …"). El panel web exige un token en cada llamada, verifica <code>Host</code> e <code>Origin</code>
-      y registra todo en <code>~/.stickshift/v2.log</code>.</p></div>
+      y registra todo en <code>~/.arckhe-stickshift/v2.log</code>.</p></div>
 <div class="card"><h3>💬 Chat nivel 1</h3><p>Solo prompts: mensajes que empiezan con <code>/</code>, <code>!</code> o <code>#</code> se rechazan,
       al igual que los saltos de línea. Las tareas del sistema pasan por el agente y sus permisos. Si el agente pide permiso,
       el chat te avisa y la decisión queda en el terminal; aprobar desde el chat será la v3.</p></div>
@@ -332,8 +333,8 @@ stickshift2 keys   <span class="c"># atajos de tmux</span></pre></div>
 <p><strong>Cada cambio también se convierte en la configuración predeterminada del agente para las sesiones nuevas</strong>, como escribir <code>/model</code> a mano.
     <code>opus</code> e <code>opus[1m]</code> son modelos diferentes (200K y 1M de contexto); los niveles usan <code>opus[1m]</code>.
     O <strong>Windows nativo</strong> (backend WezTerm) es la fase 5 del plan y todavía no existe. Por ahora, en Windows,
-    usa WSL con tmux. <a href="https://github.com/linnoff88-dev/stickshift/tree/main/v2" rel="noopener" target="_blank">Código y README de la v2 →</a> ·
-    <a href="https://github.com/linnoff88-dev/stickshift/blob/main/docs/PLANO-LINUX-WINDOWS.md" rel="noopener" target="_blank">plan →</a></p>
+    usa WSL con tmux. <a href="https://github.com/linnoff88-dev/arckhe-stickshift/tree/main/v2" rel="noopener" target="_blank">Código y README de la v2 →</a> ·
+    <a href="https://github.com/linnoff88-dev/arckhe-stickshift/blob/main/docs/PLANO-LINUX-WINDOWS.md" rel="noopener" target="_blank">plan →</a></p>
 </div>
 </div></section>
 <section id="exemplos"><div class="wrap">

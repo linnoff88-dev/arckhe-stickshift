@@ -75,7 +75,7 @@ step "Result"
 cat <<EOT
     $APPNAME passed both machine-verifiable gates. To enable it:
 
-      1. Add to ~/.stickshift/config.toml:
+      1. Add to ~/.arckhe-stickshift/config.toml:
            enabled_terminals = ["dev.warp.Warp-Stable", "$BUNDLE"]
       2. Finish qualification against a LIVE agent session (gates 3-4 in
          AGENTS.md): a dry-run "shift 4", then "shift 4 --commit" against a

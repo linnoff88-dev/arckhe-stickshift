@@ -98,7 +98,7 @@ Esto ocurre entre accionar la palanca y ver el aviso CHANGED:
 6. **Comprobaciones previas.** Se comprueba si el agente está ocupado, si hay un diálogo abierto, si está inactivo, si el campo de entrada está vacío y si el cambio no hace falta (si ya está en el destino, se devuelve `ALREADY_SET` sin escribir nada).
 7. **Inyectar.** Para cada lote: se vuelve a validar la identidad (título de ventana, geometría, actividad del proceso, foco del teclado), se comprueba la antigüedad del fotograma, se escribe con prueba de entrega y se espera a que se estabilice.
 8. **Observar y verificar.** Se espera a que la línea de estado clasificada o la confirmación impresa muestre el estado de destino, anclado al final. Los diálogos de confirmación de Claude se manejan según la política configurada y solo si se comprueba que corresponden a esta acción.
-9. **Informar.** El resultado (con código de motivo, etapa y detalle) aparece como aviso en el panel y se añade a `~/.stickshift/log`.
+9. **Informar.** El resultado (con código de motivo, etapa y detalle) aparece como aviso en el panel y se añade a `~/.arckhe-stickshift/log`.
 
 ## Instalación
 
@@ -167,7 +167,7 @@ Un Apple Developer ID de pago también resuelve esto y es la opción adecuada si
 
 - **Cambiar un modelo.** Enfoca el panel de destino en Warp y arrastra la perilla a una posición (o pulsa Cmd+Shift+gear). El panel nunca roba el foco, así que el panel de terminal queda listo para recibir las teclas.
 - **Cambiar solo el esfuerzo.** Mueve el acelerador a un nivel o haz clic en una marca. Si el panel ya usa el modelo de destino, el plan omite `/model` por completo.
-- **Diálogos de confirmación.** A veces Claude muestra los diálogos "Switch model?" o "Change effort level?" durante una conversación (se vuelve a leer la caché de la conversación). El panel de configuración (botón del engranaje) permite elegir la política: **Auto-confirm** (accionar la palanca cuenta como tu confirmación; predeterminado de la aplicación), **Ask me** (el diálogo queda abierto en el terminal) o **Auto-cancel** (nunca cambiar a mitad de una conversación). La elección se guarda en `~/.stickshift/config.toml`.
+- **Diálogos de confirmación.** A veces Claude muestra los diálogos "Switch model?" o "Change effort level?" durante una conversación (se vuelve a leer la caché de la conversación). El panel de configuración (botón del engranaje) permite elegir la política: **Auto-confirm** (accionar la palanca cuenta como tu confirmación; predeterminado de la aplicación), **Ask me** (el diálogo queda abierto en el terminal) o **Auto-cancel** (nunca cambiar a mitad de una conversación). La elección se guarda en `~/.arckhe-stickshift/config.toml`.
 - **Restablecer.** El botón de restablecimiento (o hacer doble clic en un espacio vacío del panel) devuelve la palanca y el acelerador al estado real del panel. El panel también vuelve a sincronizarse por sí solo cuando no estás arrastrando; después de cualquier error, vuelve automáticamente al estado real.
 - **Contraer.** El botón de menos contrae el panel a una barra delgada con el encabezado.
 - **Mover.** Arrastra cualquier área vacía del panel (que no sea un control).
@@ -193,7 +193,7 @@ Los cambios son `1..5`, `R`, `ULTRA`. La ejecución de prueba muestra el plan co
 
 ## Cambios y configuración
 
-Mapa de cambios predeterminado (se puede modificar en `~/.stickshift/config.toml`; consulta `docs/config.md`):
+Mapa de cambios predeterminado (se puede modificar en `~/.arckhe-stickshift/config.toml`; consulta `docs/config.md`):
 
 | Gear  | Claude Code            | Codex                  |
 |-------|------------------------|------------------------|
@@ -228,7 +228,7 @@ Solo Warp está habilitado de forma predeterminada, ya que es el único terminal
 
 ![qualifying a new terminal](docs/diagram-qualify-terminal.svg)
 
-Añade el identificador de paquete del terminal a `~/.stickshift/config.toml`:
+Añade el identificador de paquete del terminal a `~/.arckhe-stickshift/config.toml`:
 
 ```toml
 enabled_terminals = ["dev.warp.Warp-Stable", "com.googlecode.iterm2"]
@@ -246,7 +246,7 @@ Te guía para mostrar un panel de agente falso en el terminal de destino y luego
 
 ## Registro y análisis forense
 
-- `~/.stickshift/log` registra cada intento de cambio tanto de la CLI como de la aplicación: solo las transiciones de estado y los códigos de motivo, nunca el contenido del panel (regla de privacidad). Rota al llegar a 1MB.
+- `~/.arckhe-stickshift/log` registra cada intento de cambio tanto de la CLI como de la aplicación: solo las transiciones de estado y los códigos de motivo, nunca el contenido del panel (regla de privacidad). Rota al llegar a 1MB.
 - Los fallos de atribución registran qué `tty` se consideraron y por qué se rechazó cada uno, además de la pista exacta de `cwd` extraída del panel. Se muestran las rutas de directorio; nunca el texto del panel.
 - Truco infalible: cuando `/model` y `/effort` de Claude tienen éxito, escriben en `~/.claude/settings.json`, así que la fecha de modificación de ese archivo es una fuente de verdad para saber si la inyección se ejecutó, independientemente de lo que diga StickShift.
 
@@ -295,7 +295,7 @@ La identidad es una condición estricta; la versión es una señal de cambios. L
 |---|---|
 | Está en el conjunto calificado (`qualifiedVersions()`) | se considera confiable |
 | Pertenece a la misma serie major.minor que una versión calificada | se acepta; las versiones de parche nunca han cambiado el vocabulario de la TUI |
-| Está fuera de las series de un binario auténtico | se acepta, con una línea de advertencia en `~/.stickshift/log` |
+| Está fuera de las series de un binario auténtico | se acepta, con una línea de advertencia en `~/.arckhe-stickshift/log` |
 | No se puede resolver | se rechaza (`UNSUPPORTED_AGENT_VERSION`); ni siquiera podemos saber qué estamos controlando |
 
 Tolerar cambios de versión no debilita la seguridad a nivel de pulsación: cada interacción con la interfaz se vuelve a comprobar de forma independiente en tiempo de ejecución. Si una nueva versión cambia el pie de página, el clasificador se niega a actuar; si cambia el selector, se rechaza la búsqueda de fila; si cambia un diálogo, se rechaza la comprobación de titularidad; si descarta las pulsaciones, se rechaza la prueba de entrega. En el peor caso, controlar una versión desconocida termina en una negativa clara con un código de motivo, nunca en una pulsación equivocada.

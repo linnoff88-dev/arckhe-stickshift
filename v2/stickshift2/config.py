@@ -1,4 +1,4 @@
-"""~/.stickshift/config.toml — same file and TOML subset as the macOS app, plus the
+"""~/.arckhe-stickshift/config.toml — same file and TOML subset as the macOS app, plus the
 model-catalog keys. Unsafe files are refused; unsafe values are ignored (fail closed)."""
 import os
 import stat
@@ -9,7 +9,7 @@ GEARS = ["1", "2", "3", "4", "5", "R", "ULTRA"]
 
 
 def config_path():
-    return os.environ.get("STICKSHIFT_CONFIG") or os.path.expanduser("~/.stickshift/config.toml")
+    return os.environ.get("STICKSHIFT_CONFIG") or os.path.expanduser("~/.arckhe-stickshift/config.toml")
 
 
 def _defaults():

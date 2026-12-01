@@ -1,8 +1,8 @@
 # StickShift configuration
 
-Config file: `~/.stickshift/config.toml` (optional; built-in defaults are used if
+Config file: `~/.arckhe-stickshift/config.toml` (optional; built-in defaults are used if
 absent). A copyable starting point ships at `config.example.toml` in this directory:
-`cp docs/config.example.toml ~/.stickshift/config.toml`. The file must be owner-owned and not group/world-writable and not a symlink,
+`cp docs/config.example.toml ~/.arckhe-stickshift/config.toml`. The file must be owner-owned and not group/world-writable and not a symlink,
 or StickShift refuses to load it (`BAD_CONFIG`) for mutating commands and falls back to
 defaults for read-only ones.
 

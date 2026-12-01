@@ -229,7 +229,7 @@ def serve(engine, log, port=8765, remote=False):
     if remote:
         host = socket.gethostname()
         print("  remote (token required): http://%s:%d/?t=%s" % (host, port, app.token))
-    print("  Ctrl+C to stop. Log: ~/.stickshift/v2.log")
+    print("  Ctrl+C to stop. Log: ~/.arckhe-stickshift/v2.log")
     log.write("web_start", port=port, remote=remote)
     try:
         srv.serve_forever()
