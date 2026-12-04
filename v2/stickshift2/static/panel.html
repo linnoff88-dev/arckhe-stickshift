@@ -91,7 +91,7 @@
 
   function select(id){
     cur=id; sessionStorage.setItem('ss_pane',id);
-    $('gb').src='/gearbox?t='+encodeURIComponent(T)+'&pane='+encodeURIComponent(id);
+    $('gb').src='/'+encodeURIComponent(T)+'&pane='+encodeURIComponent(id);
     var p=panes.find(function(x){return x.id===id;});
     $('gbtitle').textContent='Câmbio — '+(p?p.name+' · '+p.agent:id);
     $('t').disabled=false; $('b').disabled=false; lastChat=''; renderPanes(); loadChat();

@@ -10,9 +10,9 @@
 </div>
 
 
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**Model & Effort Panel** for Claude Code and Codex êÂ· *Painel de Modelo e EsforêÂ§o* êÂ· *Panel de Modelo y Esfuerzo*
+**Model & Effort Panel** for Claude Code and Codex · *Painel de Modelo e Esforço* · *Panel de Modelo y Esfuerzo*
 
 A macOS menu-bar gearbox that shifts the AI model and reasoning effort of whichever agent, Claude Code or Codex CLI, is running in the terminal pane you're looking at. Pull the stick to a gate and the model changes in that pane. Drag the throttle and the effort changes. It is a skeuomorphic H-pattern gearshift for your coding agents.
 
@@ -28,7 +28,7 @@ git clone https://github.com/earlyaidopters/stickshift && cd stickshift
 ./scripts/setup.sh
 ```
 
-Grant Accessibility when the app asks, quit and reopen it once, focus a terminal pane running Claude Code or Codex, pull a gear. Or skip the reading entirely: point your coding agent at this repo and say **"set up StickShift on this Mac"** ê¢â¬â `AGENTS.md` tells it everything, including how to adapt to your terminal and debug refusals.
+Grant Accessibility when the app asks, quit and reopen it once, focus a terminal pane running Claude Code or Codex, pull a gear. Or skip the reading entirely: point your coding agent at this repo and say **"set up StickShift on this Mac"** — `AGENTS.md` tells it everything, including how to adapt to your terminal and debug refusals.
 
 macOS only (see `docs/WINDOWS.md` for the port assessment). Warp is verified end to end; other terminals are [qualifiable in four steps](#supported-terminals).
 
@@ -171,7 +171,7 @@ Outcome toasts always carry the reason code plus detail. A refusal tells you exa
 `bin/shift` drives the same engine from a terminal (useful for scripting and
 diagnosis). Run it from a different pane than the one you are shifting; it refuses its own pane as `SELF_TARGET`.
 
-To put it on PATH: `make install-cli` links it as **`stickshift`** (not `shift` ê¢â¬â that name loses to the shell builtin in every POSIX shell). Prefers the Homebrew bin directory, falls back to `/usr/local/bin`; override with `CLIDIR=~/bin make install-cli`.
+To put it on PATH: `make install-cli` links it as **`stickshift`** (not `shift` — that name loses to the shell builtin in every POSIX shell). Prefers the Homebrew bin directory, falls back to `/usr/local/bin`; override with `CLIDIR=~/bin make install-cli`.
 
 ```
 shift <gear>            attribute + dry-run plan the switch (types nothing)
@@ -191,10 +191,10 @@ Default gear map (remap in `~/.arckhe-stickshift/config.toml`; see `docs/config.
 | 1     | Haiku 4.5              | gpt-5.4-mini           |
 | 2     | Sonnet 5               | gpt-5.6-luna           |
 | 3     | Opus 4.8 (default)     | gpt-5.6-terra          |
-| 4     | Fable 5 êÂ· high         | gpt-5.6-sol êÂ· high     |
-| 5     | Fable 5 êÂ· max          | gpt-5.6-sol êÂ· max      |
-| R     | default êÂ· auto         | gpt-5.6-sol êÂ· low      |
-| ULTRA | Fable 5 êÂ· ultracode    | gpt-5.6-sol êÂ· ultra    |
+| 4     | Fable 5 · high         | gpt-5.6-sol · high     |
+| 5     | Fable 5 · max          | gpt-5.6-sol · max      |
+| R     | default · auto         | gpt-5.6-sol · low      |
+| ULTRA | Fable 5 · ultracode    | gpt-5.6-sol · ultra    |
 
 The UI's stick + throttle can also fire any explicit (model, effort) combination directly, independent of the gear map.
 
@@ -230,7 +230,7 @@ Then qualify it before trusting it. The two machine-verifiable gates are automat
 ./scripts/qualify-terminal.sh "iTerm"     # or any app name / bundle id
 ```
 
-It walks you through rendering a fake agent pane in the target terminal, then proves gate 1 (the classifier can read the pane via Accessibility) and gate 2 (synthetic keystrokes deliver, using the engine's own occurrence-count proof) ê¢â¬â read-only plus one harmless probe string, so a failed qualification cannot damage anything. Gates 3 and 4 (dry-run and a `--commit` against a throwaway live agent session) are described in `AGENTS.md`.
+It walks you through rendering a fake agent pane in the target terminal, then proves gate 1 (the classifier can read the pane via Accessibility) and gate 2 (synthetic keystrokes deliver, using the engine's own occurrence-count proof) — read-only plus one harmless probe string, so a failed qualification cannot damage anything. Gates 3 and 4 (dry-run and a `--commit` against a throwaway live agent session) are described in `AGENTS.md`.
 Terminals that fail gate 1 do not expose text via Accessibility and would need the OCR fallback; terminals that fail gate 2 drop synthetic keystrokes and are not drivable.
 
 **Windows** is not supported; the engine's three pillars (AX reads, CGEvent injection, TCC) are macOS-specific. `docs/WINDOWS.md` carries the full port assessment: what carries over (the classifier, protocols, and state machine are OS-agnostic by design), what must be rebuilt (UIA reads, SendInput, pane attribution), and the spike order that de-risks a port fastest.
@@ -286,16 +286,16 @@ Identity is a hard gate; version is a drift signal. The distinction matters beca
 | Resolved version | Treatment |
 |---|---|
 | In the qualified set (`qualifiedVersions()`) | known-good |
-| Same major.minor series as a qualified version | accepted ê¢â¬â patch releases have never changed the TUI vocabulary |
+| Same major.minor series as a qualified version | accepted — patch releases have never changed the TUI vocabulary |
 | Out-of-series on an authentic binary | accepted, with a warning line in `~/.arckhe-stickshift/log` |
-| Unresolvable | refused (`UNSUPPORTED_AGENT_VERSION`) ê¢â¬â we cannot even say what we are driving |
+| Unresolvable | refused (`UNSUPPORTED_AGENT_VERSION`) — we cannot even say what we are driving |
 
 Tolerating drift does not weaken the keystroke-level safety: every UI interaction is independently re-proven at runtime. If a new version changed the footer, the classifier refuses; changed the picker, row lookup refuses; changed a dialog, the ownership check refuses; dropped the keystrokes, delivery proof refuses. The worst case of driving an unknown version is a clean refusal with a reason code, never a wrong keystroke.
 
 When a new series ships (e.g. codex 0.145.x), promote it to known-good:
 
 1. Add the version to `qualifiedVersions()` in `Manifest.m`. 2. Re-extract the composer placeholder rotation from the new binary (`strings` dump; see `codexPlaceholders()` in `AXState.m` for the current verbatim list) so ghost suggestions read as an empty composer and real drafts still refuse. 3. Re-check the footer/status-line formats against the classifier fixtures.
-Codex has already shipped three: `model effort êÂ· /path`, `model effort   ~/path`, and a hint-bar mode where the path is replaced by command help. 4. Run `make test` and `make matrix` before trusting it live.
+Codex has already shipped three: `model effort · /path`, `model effort   ~/path`, and a hint-bar mode where the path is replaced by command help. 4. Run `make test` and `make matrix` before trusting it live.
 
 ## Testing
 
