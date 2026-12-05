@@ -1,83 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>StickShift — Painel de Modelo e Esforço</title>
-<style>
-  :root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;
-        --amb:#6C67BD;--ok:#4ade80;--warn:#aa85b1;--err:#f87171;--sky:#697B93;color-scheme:dark}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif}
-  header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  header b{color:var(--amb);font-size:1.05rem;letter-spacing:-.01em}
-  header .mut{color:var(--mut);font-size:.85rem}
-  header .sp{margin-left:auto}
-  main{display:grid;grid-template-columns:260px minmax(0,1fr) 380px;gap:14px;padding:14px;align-items:start}
-  @media(max-width:1280px){main{grid-template-columns:240px minmax(0,1fr)} #chatcol{grid-column:1/-1}}
-  @media(max-width:760px){main{grid-template-columns:1fr}}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
-  h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);margin:0 0 10px}
-  .pane{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
-        padding:10px 12px;margin-bottom:8px;color:var(--txt);cursor:pointer;font:inherit}
-  .pane:hover{border-color:#3a3a46}.pane.on{border-color:var(--amb)}
-  .pane .n{font-weight:600;font-family:ui-monospace,monospace;font-size:.85rem}
-  .pane .a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-left:6px}
-  .pane .m{font-size:.85rem;margin-top:2px}.pane .s{font-size:.78rem;color:var(--mut)}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--mut)}
-  .dot.idle{background:var(--ok)}.dot.busy{background:var(--warn)}.dot.wait{background:var(--err)}
-  .empty{color:var(--mut);font-size:.9rem}
-  #gbwrap{position:relative;width:100%;overflow:hidden}
-  #gb{border:0;width:760px;height:440px;transform-origin:0 0;display:block;border-radius:12px;background:#000}
-  .hint{color:var(--mut);font-size:.82rem;margin-top:10px}
-  #msgs{height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
-  .msg{padding:8px 11px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word;font-size:.9rem;max-width:92%}
-  .msg.user{align-self:flex-end;background:#2a2112;border:1px solid #4a3a1c}
-  .msg.agent{align-self:flex-start;background:var(--bg2);border:1px solid var(--line)}
-  .msg.sys{align-self:center;color:var(--mut);font-size:.8rem}
-  .msg .r{display:block;font-size:.7rem;color:var(--mut);margin-top:4px}
-  form{display:flex;gap:8px;margin-top:10px}
-  input[type=text]{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);
-        padding:10px 12px;font:inherit}
-  input[type=text]:focus{outline:none;border-color:var(--amb)}
-  button.send{background:var(--amb);color:#0a0a14;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}
-  button.send:disabled{opacity:.5;cursor:default}
-  #cstat{font-size:.8rem;color:var(--mut);margin-top:8px;min-height:1.2em}
-  #cstat.err{color:var(--err)}
-</style>
-</head>
-<body>
-<header>
-  <b>⚙️ StickShift Web</b><span class="mut" id="ver"></span>
-  <span class="mut">Painel de Modelo e Esforço · câmbio + chat para Claude Code e Codex no tmux</span>
-  <span class="sp mut" id="conn">conectando…</span>
-</header>
-<main>
-  <section class="box">
-    <h2>Terminais com agente</h2>
-    <div id="panes"><div class="empty">procurando…</div></div>
-    <div class="hint">Painéis tmux rodando Claude Code ou Codex. Escolha um para trocar modelo/esforço ou conversar.</div>
-  </section>
-  <section class="box">
-    <h2 id="gbtitle">Câmbio</h2>
-    <div id="gbwrap"><iframe id="gb" title="Câmbio do StickShift"></iframe></div>
-    <div class="hint">Puxe a marcha para trocar o modelo e arraste o acelerador para o esforço. Cada troca também vira o padrêo
-      do agente para sessões novas, como digitar <code>/model</code> à mêo.</div>
-  </section>
-  <section class="box" id="chatcol">
-    <h2>Chat com o agente</h2>
-    <div id="msgs"><div class="msg sys">Escolha um terminal à esquerda.</div></div>
-    <form id="f"><input type="text" id="t" maxlength="2000" autocomplete="off" placeholder="Pergunte ao agente…" disabled>
-      <button class="send" id="b" disabled>Enviar</button></form>
-    <div id="cstat"></div>
-    <div class="hint">Só prompts: mensagens começando com <code>/</code>, <code>!</code> ou <code>#</code> sêo recusadas. Pedidos de
-      permissêo do agente continuam no terminal.</div>
-  </section>
-</main>
-<script>
-(function(){
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="referrer" content="no-referrer"> <title>StickShift — Painel de Modelo e Esforço</title> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--ok:#4ade80;--warn:#aa85b1;--err:#f87171;--sky:#697B93;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif}header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}header b{color:var(--amb);font-size:1.05rem;letter-spacing:-.01em}header .mut{color:var(--mut);font-size:.85rem}header .sp{margin-left:auto}main{display:grid;grid-template-columns:260px minmax(0,1fr) 380px;gap:14px;padding:14px;align-items:start}@media(max-width:1280px){main{grid-template-columns:240px minmax(0,1fr)}#chatcol{grid-column:1/-1}}@media(max-width:760px){main{grid-template-columns:1fr}}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);margin:0 0 10px}.pane{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;color:var(--txt);cursor:pointer;font:inherit}.pane:hover{border-color:#3a3a46}.pane.on{border-color:var(--amb)}.pane .n{font-weight:600;font-family:ui-monospace,monospace;font-size:.85rem}.pane .a{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-left:6px}.pane .m{font-size:.85rem;margin-top:2px}.pane .s{font-size:.78rem;color:var(--mut)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--mut)}.dot.idle{background:var(--ok)}.dot.busy{background:var(--warn)}.dot.wait{background:var(--err)}.empty{color:var(--mut);font-size:.9rem}#gbwrap{position:relative;width:100%;overflow:hidden}#gb{border:0;width:760px;height:440px;transform-origin:0 0;display:block;border-radius:12px;background:#000}.hint{color:var(--mut);font-size:.82rem;margin-top:10px}#msgs{height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}.msg{padding:8px 11px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word;font-size:.9rem;max-width:92%}.msg.user{align-self:flex-end;background:#2a2112;border:1px solid #4a3a1c}.msg.agent{align-self:flex-start;background:var(--bg2);border:1px solid var(--line)}.msg.sys{align-self:center;color:var(--mut);font-size:.8rem}.msg .r{display:block;font-size:.7rem;color:var(--mut);margin-top:4px}form{display:flex;gap:8px;margin-top:10px}input[type=text]{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font:inherit}input[type=text]:focus{outline:0;border-color:var(--amb)}button.send{background:var(--amb);color:#0a0a14;border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer}button.send:disabled{opacity:.5;cursor:default}#cstat{font-size:.8rem;color:var(--mut);margin-top:8px;min-height:1.2em}#cstat.err{color:var(--err)}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header> <b>⚙️ StickShift Web</b><span class="mut" id="ver"></span> <span class="mut">Painel de Modelo e Esforço · câmbio + chat para Claude Code e Codex no tmux</span> <span class="sp mut" id="conn">conectando…</span> </header> <main> <section class="box"> <h2>Terminais com agente</h2> <div id="panes"><div class="empty">procurando…</div></div> <div class="hint">Painéis tmux rodando Claude Code ou Codex. Escolha um para trocar modelo/esforço ou conversar.</div> </section> <section class="box"> <h2 id="gbtitle">Câmbio</h2> <div id="gbwrap"><iframe id="gb" title="Câmbio do StickShift"></iframe></div> <div class="hint">Puxe a marcha para trocar o modelo e arraste o acelerador para o esforço. Cada troca também vira o padrão do agente para sessões novas, como digitar <code>/model</code> à mão.</div> </section> <section class="box" id="chatcol"> <h2>Chat com o agente</h2> <div id="msgs"><div class="msg sys">Escolha um terminal à esquerda.</div></div> <form id="f"><input id="t" maxlength="2000" autocomplete="off" placeholder="Pergunte ao agente…" disabled="disabled"> <button class="send" id="b" disabled="disabled">Enviar</button></form> <div id="cstat"></div> <div class="hint">Só prompts: mensagens começando com <code>/</code>, <code>!</code> ou <code>#</code> são recusadas. Pedidos de permissão do agente continuam no terminal.</div> </section> </main> <script> (function(){
   var q=new URLSearchParams(location.search), T=q.get('t')||sessionStorage.getItem('ss_t')||'';
   if(q.get('t')){ sessionStorage.setItem('ss_t',T); history.replaceState(null,'',location.pathname); }
   var H={'X-StickShift-Token':T,'Content-Type':'application/json'};
@@ -117,7 +69,7 @@
       renderPanes();
       if(!cur && panes.length) select(panes[0].id);
       else if(cur && !$('gb').src) select(cur);
-    }).catch(function(e){ $('conn').textContent=e.message==='token'?'token inválido — use o endereço impresso no terminal':'sem conexêo'; });
+    }).catch(function(e){ $('conn').textContent=e.message==='token'?'token inválido — use o endereço impresso no terminal':'sem conexão'; });
   }
 
   function loadChat(){
@@ -152,7 +104,45 @@
   window.addEventListener('message',function(e){ if(e.origin===location.origin && e.data&&e.data.ss==='shifted') loadPanes(); });
 
   fitGearbox(); loadPanes(); setInterval(loadPanes,2500); setInterval(loadChat,1500);
-})();
-</script>
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
